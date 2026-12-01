@@ -355,6 +355,7 @@ export const kzTranslations: Record<string, any> = {
     contactTitle: 'Байланыс',
     copyright: '© 2025 Verumpraxis. Барлық құқықтар қорғалған.',
     privacy: 'Деректерді өңдеу саясаты',
+    developedBy: 'Сайтты әзірлеген —',
   },
   cookie: {
     text: 'Сайт жұмысын жақсарту үшін cookie файлдарын пайдаланамыз.',

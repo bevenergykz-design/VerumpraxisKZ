@@ -140,9 +140,23 @@ export default function FooterSection() {
           <p className="text-xs text-white/30">
             {t('footer.copyright') ?? ''}
           </p>
-          <a href="/privacy" className="text-xs text-white/40 hover:text-white transition-colors duration-300">
-            {t('footer.privacy') ?? ''}
-          </a>
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
+            <a href="/privacy" className="text-xs text-white/40 hover:text-white transition-colors duration-300">
+              {t('footer.privacy') ?? ''}
+            </a>
+            <p className="text-xs text-white/30">
+              {t('footer.developedBy') ?? ''}{' '}
+              <a
+                href="https://shebercraft.kz/"
+                target="_blank"
+                rel="noopener"
+                title="Shebercraft — разработка сайтов"
+                className="text-white/50 hover:text-white underline underline-offset-2 transition-colors duration-300"
+              >
+                Shebercraft
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

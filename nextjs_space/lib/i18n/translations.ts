@@ -361,6 +361,7 @@ export const translations: Record<Locale, Record<string, any>> = {
       contactTitle: 'Контакты',
       copyright: '© 2025 Verumpraxis. Все права защищены.',
       privacy: 'Политика обработки данных',
+      developedBy: 'Разработка сайта —',
     },
     cookie: {
       text: 'Мы используем cookies для улучшения работы сайта.',
@@ -725,6 +726,7 @@ export const translations: Record<Locale, Record<string, any>> = {
       contactTitle: 'Contact',
       copyright: '© 2025 Verumpraxis. All rights reserved.',
       privacy: 'Privacy Policy',
+      developedBy: 'Website by',
     },
     cookie: {
       text: 'We use cookies to improve your experience on our website.',

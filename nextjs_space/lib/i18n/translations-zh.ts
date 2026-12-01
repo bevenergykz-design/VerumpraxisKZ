@@ -355,6 +355,7 @@ export const zhTranslations: Record<string, any> = {
     contactTitle: '联系方式',
     copyright: '© 2025 Verumpraxis。版权所有。',
     privacy: '数据处理政策',
+    developedBy: '网站开发：',
   },
   cookie: {
     text: '我们使用Cookie来改善您的网站体验。',
