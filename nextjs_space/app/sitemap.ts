@@ -1,66 +1,41 @@
 import type { MetadataRoute } from 'next';
+import { articlePath, getArticles, getServices, HOME_LANGUAGES, servicePath, SITE } from '@/lib/content';
+
+// next.config.js has trailingSlash: true, so every URL (and its canonical)
+// ends with '/'. lastModified is a real content date, not the build time:
+// a date that changes on every build tells crawlers nothing.
+const SITE_UPDATED = new Date('2026-12-01');
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = 'https://verumpraxis.kz';
-
-  // next.config.js has trailingSlash: true, so every page URL (and its
-  // canonical) ends with '/'. Sitemap URLs must match exactly, otherwise
-  // Google sees a 301 + conflicting canonical and drops the page.
-
-  // hreflang alternates for the language variants of the homepage.
-  const homeLanguages = {
-    ru: `${siteUrl}/`,
-    en: 'https://verumpraxis.com',
-    kk: `${siteUrl}/kz/`,
-    zh: `${siteUrl}/zh/`,
-    'x-default': `${siteUrl}/`,
-  };
+  const home = (path: string, priority: number) => ({
+    url: SITE + path,
+    lastModified: SITE_UPDATED,
+    changeFrequency: 'monthly' as const,
+    priority,
+    alternates: { languages: HOME_LANGUAGES },
+  });
 
   return [
-    {
-      url: `${siteUrl}/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 1,
-      alternates: { languages: homeLanguages },
-    },
-    {
-      url: `${siteUrl}/kz/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.9,
-      alternates: { languages: homeLanguages },
-    },
-    {
-      url: `${siteUrl}/zh/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.9,
-      alternates: { languages: homeLanguages },
-    },
-    {
-      url: `${siteUrl}/publications/`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/publications/legal-guide-investors/`,
-      lastModified: new Date(),
+    home('/', 1),
+    home('/en/', 0.6),
+    home('/kz/', 0.6),
+    home('/zh/', 0.6),
+    { url: `${SITE}/services/`, lastModified: SITE_UPDATED, changeFrequency: 'monthly', priority: 0.9 },
+    ...getServices('ru').map((p) => ({
+      url: SITE + servicePath('ru', p.slug),
+      lastModified: SITE_UPDATED,
       changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/publications/digital-assets/`,
-      lastModified: new Date(),
+      priority: 0.9,
+    })),
+    { url: `${SITE}/team/`, lastModified: SITE_UPDATED, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE}/publications/`, lastModified: SITE_UPDATED, changeFrequency: 'weekly', priority: 0.7 },
+    ...getArticles('ru').map((a) => ({
+      url: SITE + articlePath('ru', a.slug),
+      lastModified: new Date(a.updated),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
-    },
-    {
-      url: `${siteUrl}/privacy/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.4,
-    },
+    })),
+    { url: `${SITE}/publications/legal-guide-investors/`, lastModified: new Date('2026-05-01'), changeFrequency: 'yearly', priority: 0.5 },
+    { url: `${SITE}/publications/digital-assets/`, lastModified: new Date('2026-04-01'), changeFrequency: 'yearly', priority: 0.5 },
   ];
 }

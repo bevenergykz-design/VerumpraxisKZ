@@ -1,14 +1,9 @@
 import type { Metadata } from 'next';
 import ClientApp from '../_components/client-app';
+import { HOME_LANGUAGES } from '@/lib/content';
 
 
-const LANGUAGES = {
-  'ru': 'https://verumpraxis.kz',
-  'en': 'https://verumpraxis.com',
-  'kk': 'https://verumpraxis.kz/kz',
-  'zh': 'https://verumpraxis.kz/zh',
-  'x-default': 'https://verumpraxis.kz',
-};
+const LANGUAGES = HOME_LANGUAGES;
 
 export const metadata: Metadata = {
   title: {
@@ -27,14 +22,14 @@ export const metadata: Metadata = {
     'Verumpraxis',
   ],
   alternates: {
-    canonical: 'https://verumpraxis.kz/zh',
+    canonical: 'https://verumpraxis.kz/zh/',
     languages: LANGUAGES,
   },
   openGraph: {
     title: '哈萨克斯坦阿拉木图律师事务所 | Verumpraxis',
     description:
       '位于阿拉木图的律师事务所。为国际投资者和企业提供公司法、税务、AIFC、并购、争议解决等法律服务。',
-    url: 'https://verumpraxis.kz/zh',
+    url: 'https://verumpraxis.kz/zh/',
     type: 'website',
     locale: 'zh_CN',
     alternateLocale: ['ru_RU', 'en_US', 'kk_KZ'],

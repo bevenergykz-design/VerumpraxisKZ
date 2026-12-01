@@ -15,15 +15,23 @@ import { WhatsAppIcon, TelegramIcon } from './floating-buttons';
 const HOME_PATHS: Record<Locale, string> = { ru: '/', en: '/en', kz: '/kz', zh: '/zh' };
 const HOME_PATH_SET = new Set<string>(Object.values(HOME_PATHS));
 
-const NAV_ITEMS: { key: string; href: string; external?: boolean }[] = [
-  { key: 'about', href: '#mission' },
-  { key: 'services', href: '#services' },
-  { key: 'why', href: '#why' },
-  { key: 'team', href: '#team' },
-  { key: 'faq', href: '#faq' },
-  { key: 'publications', href: '/publications', external: true },
-  { key: 'contact', href: '#contact' },
+// Real links (not buttons) so crawlers follow the menu. Russian has its own
+// service, team and article pages; other languages scroll within their homepage.
+const NAV_ITEMS: { key: string; ru: string; anchor: string }[] = [
+  { key: 'services', ru: '/services/', anchor: '#services' },
+  { key: 'about', ru: '/#mission', anchor: '#mission' },
+  { key: 'why', ru: '/#why', anchor: '#why' },
+  { key: 'team', ru: '/team/', anchor: '#team' },
+  { key: 'faq', ru: '/#faq', anchor: '#faq' },
+  { key: 'publications', ru: '/publications/', anchor: '#publications' },
+  { key: 'contact', ru: '/#contact', anchor: '#contact' },
 ];
+
+const navHref = (locale: Locale, item: (typeof NAV_ITEMS)[number]) => {
+  if (locale === 'ru') return item.ru;
+  if (item.key === 'publications') return '/publications/';
+  return `${HOME_PATHS[locale]}/${item.anchor}`.replace('//', '/');
+};
 
 export default function Header() {
   const { locale, setLocale, t } = useI18n();
@@ -60,31 +68,8 @@ export default function Header() {
     return () => { document.body.style.overflow = ''; };
   }, [open]);
 
-  const isHome = typeof window !== 'undefined' && window.location.pathname === '/';
-
-  const handleNav = (href: string, external?: boolean) => {
-    setOpen(false);
-    if (external) {
-      setTimeout(() => { window.location.href = href; }, 300);
-    } else if (!isHome) {
-      // On non-home pages, navigate to home with anchor
-      setTimeout(() => { window.location.href = '/' + href; }, 300);
-    } else {
-      setTimeout(() => {
-        const el = document?.querySelector?.(href);
-        el?.scrollIntoView?.({ behavior: 'smooth' });
-      }, 300);
-    }
-  };
-
-  const handleLogoClick = () => {
-    setOpen(false);
-    if (!isHome) {
-      window.location.href = '/';
-    } else {
-      window?.scrollTo?.({ top: 0, behavior: 'smooth' });
-    }
-  };
+  // Logo: a real link to the homepage of the current language.
+  const homeHref = HOME_PATHS[locale] === '/' ? '/' : `${HOME_PATHS[locale]}/`;
 
   return (
     <>
@@ -100,8 +85,8 @@ export default function Header() {
       >
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 h-full flex items-center justify-between">
           {/* Logo */}
-          <button
-            onClick={handleLogoClick}
+          <a
+            href={homeHref}
             className="flex items-center gap-3 cursor-pointer flex-shrink-0"
             aria-label="Verumpraxis Home"
           >
@@ -109,7 +94,7 @@ export default function Header() {
               <Image src="/images/logo-white.png" alt="Verumpraxis логотип юридической фирмы" fill className="object-contain" priority />
             </div>
             <span className="text-white font-semibold text-[13px] sm:text-sm tracking-[0.15em] uppercase" style={{ fontFamily: "'Open Sans', sans-serif" }}>VERUMPRAXIS</span>
-          </button>
+          </a>
 
           {/* Center: Tagline */}
           <span className="hidden md:block font-heading italic text-base lg:text-lg" style={{ color: 'var(--vp-accent)' }}>
@@ -168,8 +153,9 @@ export default function Header() {
           >
             {/* Top bar in overlay */}
             <div className="flex items-center justify-between px-5 sm:px-8 h-[72px] flex-shrink-0 max-w-[1320px] mx-auto w-full">
-              <button
-                onClick={handleLogoClick}
+              <a
+                href={homeHref}
+                onClick={() => setOpen(false)}
                 className="flex items-center gap-3 cursor-pointer"
                 aria-label="Verumpraxis Home"
               >
@@ -177,7 +163,7 @@ export default function Header() {
                   <Image src="/images/logo-white.png" alt="Verumpraxis" fill className="object-contain" />
                 </div>
                 <span className="text-white font-semibold text-[13px] sm:text-sm tracking-[0.15em] uppercase" style={{ fontFamily: "'Open Sans', sans-serif" }}>VERUMPRAXIS</span>
-              </button>
+              </a>
               <button
                 onClick={() => setOpen(false)}
                 className="text-white/60 hover:text-white transition-colors duration-300 p-2"
@@ -196,11 +182,12 @@ export default function Header() {
                     {i > 0 && (
                       <div className="w-full" style={{ height: '0.5px', backgroundColor: 'rgba(255,255,255,0.10)' }} />
                     )}
-                    <motion.button
+                    <motion.a
                       initial={false}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.12 + i * 0.07, duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
-                      onClick={() => handleNav(item?.href ?? '#', item?.external)}
+                      href={navHref(locale, item)}
+                      onClick={() => setOpen(false)}
                       className="menu-nav-item text-white/75 hover:text-white text-center lg:text-left transition-colors duration-300 py-3 sm:py-4"
                       style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
@@ -209,7 +196,7 @@ export default function Header() {
                       }}
                     >
                       {t(`nav.${item?.key}`) ?? item?.key}
-                    </motion.button>
+                    </motion.a>
                   </div>
                 )) ?? null}
               </nav>

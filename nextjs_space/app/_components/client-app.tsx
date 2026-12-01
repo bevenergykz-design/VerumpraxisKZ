@@ -7,7 +7,7 @@ import Header from './header';
 import HeroSection from './hero-section';
 import AboutSection from './about-section';
 import WhySection from './why-section';
-import ServicesSection from './services-section';
+import ServicesSection, { type ServiceGroup } from './services-section';
 import TeamSection from './team-section';
 import FaqSection from './faq-section';
 
@@ -17,7 +17,7 @@ import FloatingButtons from './floating-buttons';
 
 import ScrollProgress from './scroll-progress';
 
-export default function ClientApp({ initialLocale }: { initialLocale?: Locale }) {
+export default function ClientApp({ initialLocale, serviceGroups }: { initialLocale?: Locale; serviceGroups?: ServiceGroup[] }) {
   return (
     <I18nProvider initialLocale={initialLocale}>
       <ScrollProgress />
@@ -25,11 +25,11 @@ export default function ClientApp({ initialLocale }: { initialLocale?: Locale })
       <main>
         <HeroSection />
         <div className="section-divider" />
+        <ServicesSection groups={serviceGroups} />
+        <div className="section-divider" />
         <AboutSection />
         <div className="section-divider" />
         <WhySection />
-        <div className="section-divider" />
-        <ServicesSection />
         <div className="section-divider" />
         <TeamSection />
         <div className="section-divider" />

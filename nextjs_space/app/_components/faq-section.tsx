@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useI18n } from '@/lib/i18n/context';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 
@@ -14,7 +14,6 @@ export default function FaqSection() {
   const [showAll, setShowAll] = useState(false);
   const items = t('faq.items') ?? [];
   const allItems = Array.isArray(items) ? items : [];
-  const visibleItems = showAll ? allItems : allItems.slice(0, VISIBLE_COUNT);
   const hasMore = allItems.length > VISIBLE_COUNT;
 
   const toggle = (i: number) => {
@@ -47,55 +46,39 @@ export default function FaqSection() {
           <p className="text-white/50 text-base">{t('faq.subtitle') ?? ''}</p>
         </motion.div>
 
+        {/* All questions and answers are in the HTML; closed ones are hidden
+            with CSS, so crawlers and the FAQPage schema see the same text. */}
         <div className="space-y-3">
-          <AnimatePresence initial={false}>
-            {visibleItems?.map?.((item: any, i: number) => (
-              <motion.div
-                key={i}
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8, height: 0, marginBottom: 0, overflow: 'hidden' }}
-                transition={{ duration: 0.3, delay: i >= VISIBLE_COUNT ? (i - VISIBLE_COUNT) * 0.04 : 0 }}
-                layout
+          {allItems.map((item: any, i: number) => (
+            <div key={i} style={{ display: showAll || i < VISIBLE_COUNT ? 'block' : 'none' }}>
+              <button
+                onClick={() => toggle(i)}
+                className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 transition-all duration-300"
+                style={{
+                  backgroundColor: openIndex === i ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.02)',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  borderRadius: 4,
+                }}
+                aria-expanded={openIndex === i}
               >
-                <button
-                  onClick={() => toggle(i)}
-                  className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 transition-all duration-300"
-                  style={{
-                    backgroundColor: openIndex === i ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.02)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    borderRadius: 4,
-                  }}
-                  aria-expanded={openIndex === i}
-                >
-                  <h3 className="font-heading text-base md:text-lg pr-4 text-white">
-                    {item?.q ?? ''}
-                  </h3>
-                  <ChevronDown
-                    size={20}
-                    strokeWidth={1.5}
-                    className={`flex-shrink-0 mt-1 transition-transform duration-300 ${openIndex === i ? 'rotate-180' : ''}`}
-                    style={{ color: 'var(--vp-accent)' }}
-                  />
-                </button>
-                <AnimatePresence initial={false}>
-                  {openIndex === i && (
-                    <motion.div
-                      initial={false}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-5 sm:px-6 pb-5 text-sm leading-relaxed text-white/55">
-                        <div className="pt-3">{item?.a ?? ''}</div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+                <h3 className="font-heading text-base md:text-lg pr-4 text-white">
+                  {item?.q ?? ''}
+                </h3>
+                <ChevronDown
+                  size={20}
+                  strokeWidth={1.5}
+                  className={`flex-shrink-0 mt-1 transition-transform duration-300 ${openIndex === i ? 'rotate-180' : ''}`}
+                  style={{ color: 'var(--vp-accent)' }}
+                />
+              </button>
+              <div
+                className="px-5 sm:px-6 pb-5 text-sm leading-relaxed text-white/55"
+                style={{ display: openIndex === i ? 'block' : 'none' }}
+              >
+                <div className="pt-3">{item?.a ?? ''}</div>
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Show all / Show less toggle */}

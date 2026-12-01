@@ -4,34 +4,39 @@ import { useI18n } from '@/lib/i18n/context';
 import { Mail } from 'lucide-react';
 import { WhatsAppIcon, TelegramIcon, YouTubeIcon, InstagramIcon, TikTokIcon } from './floating-buttons';
 
+// Russian footer links straight to the service landing pages.
+const RU_SERVICE_LINKS = [
+  { label: 'Сопровождение бизнеса', href: '/services/business-legal-support/' },
+  { label: 'Иностранным компаниям', href: '/services/foreign-companies-kazakhstan/' },
+  { label: 'Регистрация ТОО иностранцу', href: '/services/company-registration-kazakhstan/' },
+  { label: 'Компания в МФЦА', href: '/services/aifc-company-registration/' },
+  { label: 'ВНЖ, РВП, ИИН', href: '/services/residence-permit-kazakhstan/' },
+  { label: 'Выход на рынок США', href: '/services/us-market-entry/' },
+  { label: 'Налоги США', href: '/services/us-tax/' },
+  { label: 'КИК', href: '/services/cfc-kazakhstan/' },
+  { label: 'Налоговое заключение', href: '/services/tax-opinion/' },
+  { label: 'Все услуги', href: '/services/' },
+];
+
+const HOME_PATHS: Record<string, string> = { ru: '/', en: '/en/', kz: '/kz/', zh: '/zh/' };
+
 export default function FooterSection() {
-  const { t } = useI18n();
-
-  const isHome = typeof window !== 'undefined' && window.location.pathname === '/';
-
-  const navigateTo = (href: string, external?: boolean) => {
-    if (external) {
-      window.location.href = href;
-    } else if (!isHome) {
-      window.location.href = '/' + href;
-    } else {
-      document?.querySelector?.(href)?.scrollIntoView?.({ behavior: 'smooth' });
-    }
-  };
+  const { t, locale } = useI18n();
+  const home = HOME_PATHS[locale] ?? '/';
+  const isRu = locale === 'ru';
 
   const tabs = t('services.tabs') ?? [];
-  const serviceLinks = (Array.isArray(tabs) ? tabs : []).map((tab: any) => ({
-    label: tab?.name ?? '', href: '#services',
-  }));
+  const serviceLinks = isRu
+    ? RU_SERVICE_LINKS
+    : (Array.isArray(tabs) ? tabs : []).map((tab: any) => ({ label: tab?.name ?? '', href: `${home}#services` }));
 
-  const infoLinks: { label: string; href: string; external?: boolean }[] = [
-    { label: t('nav.about') ?? '', href: '#mission' },
-    { label: t('nav.services') ?? '', href: '#services' },
-    { label: t('nav.why') ?? '', href: '#why' },
-    { label: t('nav.team') ?? '', href: '#team' },
-    { label: t('nav.faq') ?? '', href: '#faq' },
-    { label: t('nav.publications') ?? '', href: '/publications', external: true },
-    { label: t('nav.contact') ?? '', href: '#contact' },
+  const infoLinks: { label: string; href: string }[] = [
+    { label: t('nav.services') ?? '', href: isRu ? '/services/' : `${home}#services` },
+    { label: t('nav.about') ?? '', href: `${home}#mission` },
+    { label: t('nav.team') ?? '', href: isRu ? '/team/' : `${home}#team` },
+    { label: t('nav.faq') ?? '', href: `${home}#faq` },
+    { label: t('nav.publications') ?? '', href: '/publications/' },
+    { label: t('nav.contact') ?? '', href: `${home}#contact` },
   ];
 
   return (
@@ -56,9 +61,9 @@ export default function FooterSection() {
             <ul className="space-y-2.5">
               {serviceLinks?.map?.((link: any, i: number) => (
                 <li key={i}>
-                  <button onClick={() => navigateTo(link?.href ?? '#')} className="text-sm text-left text-white/45 hover:text-white transition-colors duration-300">
+                  <a href={link?.href ?? '#'} className="text-sm text-left text-white/45 hover:text-white transition-colors duration-300">
                     {link?.label ?? ''}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -70,15 +75,9 @@ export default function FooterSection() {
             <ul className="space-y-2.5">
               {infoLinks?.map?.((link, i: number) => (
                 <li key={i}>
-                  {link?.external ? (
-                    <a href={link?.href ?? '#'} className="text-sm text-white/45 hover:text-white transition-colors duration-300">
-                      {link?.label ?? ''}
-                    </a>
-                  ) : (
-                    <button onClick={() => navigateTo(link?.href ?? '#')} className="text-sm text-left text-white/45 hover:text-white transition-colors duration-300">
-                      {link?.label ?? ''}
-                    </button>
-                  )}
+                  <a href={link?.href ?? '#'} className="text-sm text-white/45 hover:text-white transition-colors duration-300">
+                    {link?.label ?? ''}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -141,7 +140,7 @@ export default function FooterSection() {
             {t('footer.copyright') ?? ''}
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
-            <a href="/privacy" className="text-xs text-white/40 hover:text-white transition-colors duration-300">
+            <a href="/privacy/" className="text-xs text-white/40 hover:text-white transition-colors duration-300">
               {t('footer.privacy') ?? ''}
             </a>
             <p className="text-xs text-white/30">

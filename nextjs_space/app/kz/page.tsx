@@ -1,14 +1,9 @@
 import type { Metadata } from 'next';
 import ClientApp from '../_components/client-app';
+import { HOME_LANGUAGES } from '@/lib/content';
 
 
-const LANGUAGES = {
-  'ru': 'https://verumpraxis.kz',
-  'en': 'https://verumpraxis.com',
-  'kk': 'https://verumpraxis.kz/kz',
-  'zh': 'https://verumpraxis.kz/zh',
-  'x-default': 'https://verumpraxis.kz',
-};
+const LANGUAGES = HOME_LANGUAGES;
 
 export const metadata: Metadata = {
   title: {
@@ -28,14 +23,14 @@ export const metadata: Metadata = {
     'Verumpraxis',
   ],
   alternates: {
-    canonical: 'https://verumpraxis.kz/kz',
+    canonical: 'https://verumpraxis.kz/kz/',
     languages: LANGUAGES,
   },
   openGraph: {
     title: 'Алматыдағы заң фирмасы, Қазақстан | Verumpraxis',
     description:
       'Алматыдағы заң фирмасы Verumpraxis. Корпоративтік құқық, салық, АХҚО (AIFC), M&A, дауларды шешу, еңбек және цифрлық құқық бойынша заң қызметтері.',
-    url: 'https://verumpraxis.kz/kz',
+    url: 'https://verumpraxis.kz/kz/',
     type: 'website',
     locale: 'kk_KZ',
     alternateLocale: ['ru_RU', 'en_US', 'zh_CN'],
