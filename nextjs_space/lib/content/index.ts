@@ -2,8 +2,10 @@ import type { Article, ContentLang, ServicePage } from './types';
 import { servicesRuBusiness } from './services-ru-business';
 import { servicesRuForeign } from './services-ru-foreign';
 import { servicesRuUs } from './services-ru-us';
+import { servicesRuNew } from './services-ru-new';
 import { articlesRuKz } from './articles-ru-kz';
 import { articlesRuUs } from './articles-ru-us';
+import { articlesRuNew } from './articles-ru-new';
 import { servicesEn, articlesEn } from './content-en';
 
 export const SITE = 'https://verumpraxis.kz';
@@ -20,20 +22,20 @@ export const HOME_LANGUAGES = {
 
 // Order here is the order on hub pages and in menus: business first.
 const SERVICES: Record<ContentLang, ServicePage[]> = {
-  ru: [...servicesRuBusiness.slice(0, 1), ...servicesRuForeign, ...servicesRuUs, ...servicesRuBusiness.slice(1)],
+  ru: [...servicesRuBusiness.slice(0, 1), servicesRuNew[0], ...servicesRuForeign, ...servicesRuUs, ...servicesRuBusiness.slice(1), servicesRuNew[1]],
   en: servicesEn,
 };
 
 const ARTICLES: Record<ContentLang, Article[]> = {
-  ru: [...articlesRuKz, ...articlesRuUs],
+  ru: [...articlesRuKz, ...articlesRuUs, ...articlesRuNew],
   en: articlesEn,
 };
 
 // Grouping of RU services on the hub page, homepage and footer.
 export const SERVICE_GROUPS: { h: string; slugs: string[] }[] = [
-  { h: 'Сопровождение бизнеса', slugs: ['business-legal-support', 'contracts', 'disputes'] },
+  { h: 'Сопровождение бизнеса', slugs: ['business-legal-support', 'international-lawyer', 'contracts', 'disputes'] },
   { h: 'Иностранным компаниям и инвесторам в Казахстане', slugs: ['foreign-companies-kazakhstan', 'company-registration-kazakhstan', 'aifc-company-registration', 'astana-hub', 'residence-permit-kazakhstan'] },
-  { h: 'Выход на рынок США и международная структура', slugs: ['us-market-entry', 'international-structuring', 'us-tax', 'irs-letters'] },
+  { h: 'Выход на рынок США и международная структура', slugs: ['us-market-entry', 'international-structuring', 'us-tax', 'us-tax-opinion', 'irs-letters'] },
   { h: 'Налоги Казахстана', slugs: ['cfc-kazakhstan', 'tax-opinion'] },
 ];
 

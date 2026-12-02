@@ -477,12 +477,12 @@ export const servicesEn: ServicePage[] = [
     lang: 'en',
     alt: 'us-tax',
     name: 'US tax for foreign owners',
-    title: 'US Tax for Foreign-Owned Companies: Form 5472, 1040-NR, FBAR',
+    title: 'US Tax Returns for Foreign-Owned Companies: Prepared and Filed',
     description:
-      'US tax for foreign-owned companies and non-residents: pro forma 1120 with Form 5472, Form 1040-NR, FBAR and replies to IRS notices. Prepared from Almaty.',
-    h1: 'US tax compliance for foreign-owned US companies and non-residents',
+      'We prepare and file US tax returns for foreign-owned companies and non-residents: Forms 1120, 1065, pro forma 1120 with 5472, 1040-NR, FBAR, via IRS e-file.',
+    h1: 'US tax returns for foreign-owned US companies and non-residents, prepared and filed',
     lead:
-      'A US company owned by a foreigner has US filing duties even when it owes no US tax. A single-member LLC with a foreign owner files a pro forma Form 1120 with Form 5472 every year in which it had dealings with its owner, and missing it costs USD 25,000 per form. We prepare these forms, Form 1040-NR when the owner has US-taxable income, FBAR where it applies, and draft replies to IRS notices. You sign and send the returns yourself.',
+      'A US company owned by a foreigner has US filing duties even when it owes no US tax. A single-member LLC with a foreign owner files a pro forma Form 1120 with Form 5472 every year in which it had dealings with its owner, and missing it costs USD 25,000 per form. We prepare and file these forms, Form 1040-NR when the owner has US-taxable income and FBAR where it applies, and we answer IRS inquiries on the returns we prepared. Our team includes a US tax preparer registered with the California Tax Education Council (CTEC) and an authorized IRS e-file provider.',
     forWhom: [
       'Foreign owners of single-member US LLCs',
       'Founders of Delaware corporations with foreign shareholders',
@@ -491,10 +491,27 @@ export const servicesEn: ServicePage[] = [
     ],
     blocks: [
       {
+        h: 'We prepare and file your US returns',
+        p: [
+          'You sign; we file through IRS e-file wherever the IRS allows it (FBAR goes through FinCEN’s BSA E-Filing system). The exception is the pro forma Form 1120 with Form 5472 for a foreign-owned LLC and its Form 7004: the IRS does not accept them electronically, so we send them by fax or mail to Ogden and keep the confirmation. We answer IRS inquiries on the returns we prepared and signed.',
+        ],
+        list: [
+          'Form 1120 for a C-Corporation, with Form 5472 at 25% foreign ownership',
+          'Form 1120-S for an S-Corporation (no non-resident shareholders allowed)',
+          'Form 1065 and K-1s for a multi-member LLC',
+          'Pro forma 1120 with Form 5472 for a foreign-owned LLC',
+          'Form 7004 extensions',
+          'Form 1040-NR for non-resident individuals',
+          'Forms 1099 and 1042-S',
+          'FBAR (FinCEN Form 114) and Form 8938',
+          'State annual reports and franchise tax',
+        ],
+      },
+      {
         h: 'Form 5472 and pro forma 1120 for a foreign-owned LLC',
         p: [
           'A single-member LLC owned by a foreign person is treated as a corporation for this one purpose. It must file Form 5472 attached to a pro forma Form 1120 for every year in which it had a reportable transaction with its owner or another related party. Contributions of capital, distributions, loans and the owner paying company expenses all count, so most LLCs have to file even with no income.',
-          'For a calendar-year company the return is due on 15 April. Form 7004 extends it by six months. These filings cannot go through the ordinary e-file channel: the IRS instructions direct them to a dedicated fax number or a mailing address in Ogden, Utah.',
+          'For a calendar-year company the return is due on 15 April. Form 7004 extends it by six months. They cannot be e-filed: the IRS instructions direct them to a dedicated fax number or a mailing address in Ogden, Utah.',
           'The penalty for not filing, or filing an incomplete form, is USD 25,000 per form. If the failure continues more than 90 days after the IRS notifies you, a further USD 25,000 applies for each 30-day period (Instructions for Form 5472, Rev. December 2024). Until the form is filed, the statute of limitations for the related tax years stays open (26 U.S.C. § 6501(c)(8)).',
         ],
       },
@@ -521,7 +538,7 @@ export const servicesEn: ServicePage[] = [
       {
         h: 'IRS letters and penalties',
         p: [
-          'Most IRS letters we see for foreign-owned LLCs are USD 25,000 penalty notices for a late Form 5472. First-time abatement works only in narrow cases, if it applies at all; for the Form 5472 penalty we usually rely on reasonable cause: what happened, why, and what you did once you found out. A well-documented reply, sent on time, gives the best chance. We prepare the reply and the documents; correspondence on your behalf (Form 2848) is handled by a representative with the right to practice before the IRS (attorney, CPA or enrolled agent) whom we work with.',
+          'Most IRS letters we see for foreign-owned LLCs are USD 25,000 penalty notices for a late Form 5472. First-time abatement works only in narrow cases, if it applies at all; for the Form 5472 penalty we usually rely on reasonable cause: what happened, why, and what you did once you found out. A well-documented reply, sent on time, gives the best chance. Where the notice concerns a return we prepared and signed, we answer the IRS ourselves. If the matter goes to IRS Appeals or Collection, a professional with unlimited representation rights before the IRS (an enrolled agent, CPA or tax attorney) whom we work with takes it on.',
           'The first contact from the IRS is a letter by post. Do not trust calls or messages in the name of the IRS that were not preceded by a letter.',
           'For past years that were never filed, it is better to send the returns before the IRS writes to you, with a reasonable cause statement attached.',
         ],
@@ -551,13 +568,13 @@ export const servicesEn: ServicePage[] = [
       { t: 'Facts', d: 'We collect formation documents, EIN letter, bank statements and a list of dealings between you and the company.' },
       { t: 'Analysis', d: 'We confirm which forms apply, whether there is US-taxable income and how the treaty applies.' },
       { t: 'Preparation', d: 'We prepare the returns and statements and send them for your review and signature.' },
-      { t: 'Signing and sending', d: 'You sign the forms and send them yourself (Form 5472 with pro forma 1120 by fax or mail); we give you exact instructions and keep copies.' },
+      { t: 'Filing', d: 'We file through IRS e-file, and send the pro forma 1120 with Form 5472 and its Form 7004 by fax or mail. You get the IRS acknowledgement or the fax confirmation.' },
       { t: 'Calendar', d: 'We give you next year’s deadlines for the US and, where relevant, Kazakhstan.' },
     ],
     deliverables: [
-      'Ready-to-sign pro forma Form 1120 with Form 5472, or other returns as needed',
-      'Sending instructions and copies for your records',
-      'A draft reply to the IRS with supporting documents, where there is a notice',
+      'Filed returns and IRS confirmations (e-file acknowledgement or fax transmission confirmation)',
+      'Copies of everything filed, for your records',
+      'A reply to the IRS with supporting documents, where there is a notice',
       'A short memo on your US tax position and treaty points',
       'A US and Kazakhstan compliance calendar',
     ],
@@ -580,7 +597,7 @@ export const servicesEn: ServicePage[] = [
       },
       {
         q: 'I received an IRS penalty letter for Form 5472. What should I do?',
-        a: 'Do not ignore it and do not pay before reading it closely. Note the deadline on the letter, gather the facts about why the form was late, and file a reasonable cause request. We review the letter and prepare the reply; correspondence on your behalf is handled by a representative with the right to practice before the IRS (attorney, CPA or enrolled agent) whom we work with.',
+        a: 'Do not ignore it and do not pay before reading it closely. Note the deadline on the letter, gather the facts about why the form was late, and file a reasonable cause request. We review the letter and prepare the reply, and answer the IRS ourselves where the return was one we prepared. If the matter goes to Appeals or Collection, an enrolled agent, CPA or tax attorney whom we work with takes it on.',
       },
       {
         q: 'Does my US LLC need to report to FinCEN about beneficial owners?',
@@ -593,7 +610,7 @@ export const servicesEn: ServicePage[] = [
     ],
     related: [],
     card:
-      'Pro forma 1120 and Form 5472, 1040-NR, C-Corp returns, FBAR and IRS penalty letters for foreign owners of US companies.',
+      'We prepare and file US returns for foreign owners: pro forma 1120 and Form 5472, 1120, 1065, 1040-NR, FBAR, plus IRS penalty letters.',
   },
 ];
 

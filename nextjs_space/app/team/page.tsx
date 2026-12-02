@@ -57,6 +57,12 @@ export default function TeamPage() {
             </section>
           ))}
         </div>
+        <section className="mt-8 p-6 sm:p-8" style={card}>
+          <h2 className="font-heading text-2xl text-white mb-3">Налоги США</h2>
+          <p className="text-[15px] leading-relaxed text-white/65">
+            Налоговую отчётность в США и налоговые заключения по праву США ведёт налоговый специалист США, зарегистрированный в California Tax Education Council (CTEC), с правом электронной подачи отчётности в IRS (IRS e-file). Если вопрос уходит в апелляцию или взыскание IRS, к делу подключается специалист с неограниченным правом представительства — Enrolled Agent, CPA или налоговый адвокат.
+          </p>
+        </section>
       </div>
       {persons.map((d, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />)}
     </ContentShell>

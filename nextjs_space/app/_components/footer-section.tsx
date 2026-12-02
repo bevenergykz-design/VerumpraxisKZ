@@ -7,12 +7,14 @@ import { WhatsAppIcon, TelegramIcon, YouTubeIcon, InstagramIcon, TikTokIcon } fr
 // Russian footer links straight to the service landing pages.
 const RU_SERVICE_LINKS = [
   { label: 'Сопровождение бизнеса', href: '/services/business-legal-support/' },
+  { label: 'Юрист по международному праву', href: '/services/international-lawyer/' },
   { label: 'Иностранным компаниям', href: '/services/foreign-companies-kazakhstan/' },
   { label: 'Регистрация ТОО иностранцу', href: '/services/company-registration-kazakhstan/' },
   { label: 'Компания в МФЦА', href: '/services/aifc-company-registration/' },
   { label: 'ВНЖ, РВП, ИИН', href: '/services/residence-permit-kazakhstan/' },
   { label: 'Выход на рынок США', href: '/services/us-market-entry/' },
-  { label: 'Налоги США', href: '/services/us-tax/' },
+  { label: 'Налоговая отчётность в США', href: '/services/us-tax/' },
+  { label: 'Налоговое заключение по праву США', href: '/services/us-tax-opinion/' },
   { label: 'КИК', href: '/services/cfc-kazakhstan/' },
   { label: 'Налоговое заключение', href: '/services/tax-opinion/' },
   { label: 'Все услуги', href: '/services/' },
