@@ -482,7 +482,7 @@ export const servicesEn: ServicePage[] = [
       'We prepare and file US tax returns for foreign-owned companies and non-residents: Forms 1120, 1065, pro forma 1120 with 5472, 1040-NR, FBAR, via IRS e-file.',
     h1: 'US tax returns for foreign-owned US companies and non-residents, prepared and filed',
     lead:
-      'A US company owned by a foreigner has US filing duties even when it owes no US tax. A single-member LLC with a foreign owner files a pro forma Form 1120 with Form 5472 every year in which it had dealings with its owner, and missing it costs USD 25,000 per form. We prepare and file these forms, Form 1040-NR when the owner has US-taxable income and FBAR where it applies, and we answer IRS inquiries on the returns we prepared. Our team includes a US tax preparer registered with the California Tax Education Council (CTEC) and an authorized IRS e-file provider.',
+      'A US company owned by a foreigner has US filing duties even when it owes no US tax. A single-member LLC with a foreign owner files a pro forma Form 1120 with Form 5472 every year in which it had dealings with its owner, and missing it costs USD 25,000 per form. We prepare and file these forms, Form 1040-NR when the owner has US-taxable income and FBAR where it applies, and we answer IRS inquiries on the returns we prepared. We work with a partner in the US: a tax preparer registered with the California Tax Education Council (CTEC) and an authorized IRS e-file provider.',
     forWhom: [
       'Foreign owners of single-member US LLCs',
       'Founders of Delaware corporations with foreign shareholders',
