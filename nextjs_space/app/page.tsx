@@ -13,5 +13,7 @@ export default function Home() {
       .map((p) => ({ href: servicePath('ru', p.slug), name: p.name, card: p.card })),
   })).filter((g) => g.items.length > 0);
 
-  return <ClientApp serviceGroups={serviceGroups} />;
+  // Locked to Russian: a language remembered from /en/ or /kz/ must not
+  // switch this page after it loads.
+  return <ClientApp initialLocale="ru" serviceGroups={serviceGroups} />;
 }

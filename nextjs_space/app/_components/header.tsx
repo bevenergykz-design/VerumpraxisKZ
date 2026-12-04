@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
 import { useI18n } from '@/lib/i18n/context';
 import type { Locale } from '@/lib/i18n/translations';
 import { X, Mail, MapPin } from 'lucide-react';
@@ -9,11 +8,10 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { WhatsAppIcon, TelegramIcon } from './floating-buttons';
 
-// Server-rendered homepage variants per language. Switching language on any of
-// these routes navigates to the matching route so the HTML is delivered in that
-// language (important for SEO) and the URL reflects the active language.
-const HOME_PATHS: Record<Locale, string> = { ru: '/', en: '/en', kz: '/kz', zh: '/zh' };
-const HOME_PATH_SET = new Set<string>(Object.values(HOME_PATHS));
+// Server-rendered homepage per language. The language switcher is plain links
+// to these, so it works before JavaScript loads and always lands on a page
+// rendered in that language. Trailing slashes match next.config trailingSlash.
+const HOME_PATHS: Record<Locale, string> = { ru: '/', en: '/en/', kz: '/kz/', zh: '/zh/' };
 
 // Real links (not buttons) so crawlers follow the menu. Russian has its own
 // service, team and article pages; other languages scroll within their homepage.
@@ -30,27 +28,13 @@ const NAV_ITEMS: { key: string; ru: string; anchor: string }[] = [
 const navHref = (locale: Locale, item: (typeof NAV_ITEMS)[number]) => {
   if (locale === 'ru') return item.ru;
   if (item.key === 'publications') return '/publications/';
-  return `${HOME_PATHS[locale]}/${item.anchor}`.replace('//', '/');
+  return `${HOME_PATHS[locale]}${item.anchor}`;
 };
 
 export default function Header() {
-  const { locale, setLocale, t } = useI18n();
-  const pathname = usePathname();
-  const router = useRouter();
+  const { locale, t } = useI18n();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
-  const handleLangSwitch = (lang: Locale) => {
-    // On a server-rendered homepage variant: switch language via route navigation
-    // so SSR delivers the page in the chosen language and the URL updates.
-    if (pathname && HOME_PATH_SET.has(pathname)) {
-      try { localStorage?.setItem?.('vp-locale', lang); } catch {}
-      router.push(HOME_PATHS[lang]);
-    } else {
-      // Other pages (articles, privacy) switch client-side in place.
-      setLocale(lang);
-    }
-  };
 
   useEffect(() => {
     const handler = () => setScrolled((window?.scrollY ?? 0) > 10);
@@ -69,7 +53,7 @@ export default function Header() {
   }, [open]);
 
   // Logo: a real link to the homepage of the current language.
-  const homeHref = HOME_PATHS[locale] === '/' ? '/' : `${HOME_PATHS[locale]}/`;
+  const homeHref = HOME_PATHS[locale];
 
   return (
     <>
@@ -107,14 +91,16 @@ export default function Header() {
               {(['ru', 'en', 'kz', 'zh'] as const).map((lang, i) => (
                 <React.Fragment key={lang}>
                   {i > 0 && <span className="text-white/25 mx-0.5 sm:mx-1">|</span>}
-                  <button
-                    onClick={() => handleLangSwitch(lang)}
+                  <a
+                    href={HOME_PATHS[lang]}
+                    hrefLang={lang === 'kz' ? 'kk' : lang}
+                    aria-current={locale === lang ? 'true' : undefined}
                     className={`px-1 sm:px-2 py-1 transition-colors duration-300 ${
                       locale === lang ? 'text-[var(--vp-accent)]' : 'text-white/50 hover:text-white'
                     }`}
                   >
                     {lang === 'zh' ? '中' : lang.toUpperCase()}
-                  </button>
+                  </a>
                 </React.Fragment>
               ))}
             </div>

@@ -26,6 +26,9 @@ const L = {
 } as const;
 
 const homePath = (lang: ContentLang) => (lang === 'en' ? '/en/' : '/');
+// Only Russian service and article pages are built on verumpraxis.kz; the
+// English texts are for verumpraxis.com, so no "English version" links here.
+const BUILT_LANGS = new Set<ContentLang>(['ru']);
 const other = (lang: ContentLang): ContentLang => (lang === 'en' ? 'ru' : 'en');
 
 const S = {
@@ -185,7 +188,7 @@ export function ServiceView({ page }: { page: ServicePage }) {
   const { lang } = page;
   const t = L[lang];
   const url = SITE + servicePath(lang, page.slug);
-  const altHref = page.alt && getService(other(lang), page.alt) ? servicePath(other(lang), page.alt) : undefined;
+  const altHref = page.alt && BUILT_LANGS.has(other(lang)) && getService(other(lang), page.alt) ? servicePath(other(lang), page.alt) : undefined;
   const related = (page.related ?? [])
     .map((s) => getArticle(lang, s))
     .filter((a): a is Article => !!a)
@@ -257,7 +260,7 @@ export function ArticleView({ article }: { article: Article }) {
   const t = L[lang];
   const url = SITE + articlePath(lang, article.slug);
   const person = article.author === 'tair' ? getPerson('tair-buirakulov') : undefined;
-  const altHref = article.alt && getArticle(other(lang), article.alt) ? articlePath(other(lang), article.alt) : undefined;
+  const altHref = article.alt && BUILT_LANGS.has(other(lang)) && getArticle(other(lang), article.alt) ? articlePath(other(lang), article.alt) : undefined;
   const services = article.services
     .map((s) => getService(lang, s))
     .filter((s): s is ServicePage => !!s)
