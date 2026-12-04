@@ -22,6 +22,7 @@ export const TEAM: Person[] = [
       ru: 'Компании с иностранным участием, МФЦА, структуры владения, миграция учредителей и директоров',
       en: 'Companies with foreign shareholders, AIFC, ownership structures, immigration for founders and directors',
     },
+    photo: '/images/tair-buirakulov.jpg',
     bio: {
       ru: [
         'Практикует с 2011 года. С 2017 года основная работа — создание компаний в Казахстане с иностранным участием и выстраивание отношений между партнёрами: от выбора формы и устава до корпоративного договора.',

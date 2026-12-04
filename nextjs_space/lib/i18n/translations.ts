@@ -268,7 +268,7 @@ export const translations: Record<Locale, Record<string, any>> = {
           name: 'Таир Буйракулов',
           role: 'Юрист, корпоративная практика',
           spec: 'Компании с иностранным участием, МФЦА, структуры владения, миграция учредителей и директоров',
-          photo: '',
+          photo: '/images/tair-buirakulov.jpg',
           bio: 'Практикует с 2011 года. С 2017 года основная работа — создание компаний в Казахстане с иностранным участием и выстраивание отношений между партнёрами. Строит структуры владения из холдинга в МФЦА и операционной компании в Казахстане. Сопровождал выполнение миграционных требований для учредителей, директоров и бенефициаров и открытие банковских счетов для компаний из более чем 50 стран. Ведёт корпоративные споры и инвестиционные сделки. Член Палаты юридических консультантов.',
         },
         {
@@ -625,7 +625,7 @@ export const translations: Record<Locale, Record<string, any>> = {
           name: 'Tair Buirakulov',
           role: 'Lawyer, Corporate Practice',
           spec: 'Companies with foreign shareholders, AIFC, ownership structures, immigration for founders and directors',
-          photo: '',
+          photo: '/images/tair-buirakulov.jpg',
           bio: 'In practice since 2011. Since 2017 his core work has been setting up companies in Kazakhstan with foreign shareholders and structuring the relationship between partners. He builds ownership structures combining an AIFC holding company with an operating company in Kazakhstan, has handled immigration requirements for founders, directors and beneficial owners, and has opened bank accounts for companies from more than 50 countries. He also handles corporate disputes and investment transactions. Member of the Chamber of Legal Consultants.',
         },
         {
