@@ -33,10 +33,10 @@ const ARTICLES: Record<ContentLang, Article[]> = {
 
 // Grouping of RU services on the hub page, homepage and footer.
 export const SERVICE_GROUPS: { h: string; slugs: string[] }[] = [
-  { h: 'Сопровождение бизнеса', slugs: ['business-legal-support', 'international-lawyer', 'contracts', 'disputes'] },
-  { h: 'Иностранным компаниям и инвесторам в Казахстане', slugs: ['foreign-companies-kazakhstan', 'company-registration-kazakhstan', 'aifc-company-registration', 'astana-hub', 'residence-permit-kazakhstan'] },
-  { h: 'Выход на рынок США и международная структура', slugs: ['us-market-entry', 'international-structuring', 'us-tax', 'us-tax-opinion', 'irs-letters'] },
-  { h: 'Налоги Казахстана', slugs: ['cfc-kazakhstan', 'tax-opinion'] },
+  { h: 'Юрист для бизнеса и международных дел', slugs: ['business-legal-support', 'international-lawyer', 'contracts', 'disputes'] },
+  { h: 'Юридические услуги иностранцам в Казахстане', slugs: ['foreign-companies-kazakhstan', 'company-registration-kazakhstan', 'aifc-company-registration', 'astana-hub', 'residence-permit-kazakhstan'] },
+  { h: 'Компания в США и налоги США', slugs: ['us-market-entry', 'us-tax', 'us-tax-opinion', 'irs-letters', 'international-structuring'] },
+  { h: 'Налоговый консультант по Казахстану', slugs: ['cfc-kazakhstan', 'tax-opinion'] },
 ];
 
 export const getServices =(lang: ContentLang) => SERVICES[lang];

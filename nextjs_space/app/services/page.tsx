@@ -3,8 +3,8 @@ import ContentShell from '../_components/content-shell';
 import { getServices, servicePath, SERVICE_GROUPS, SITE } from '@/lib/content';
 
 const url = `${SITE}/services/`;
-const title = 'Юридические услуги для бизнеса в Алматы — Verumpraxis';
-const description = 'Юридические услуги для бизнеса и иностранных компаний: сопровождение ТОО, регистрация с иностранным участием, МФЦА, выход на рынок США, налоги США и КИК, договоры, споры.';
+const title = 'Услуги юриста в Алматы: цены на юридические услуги — Verumpraxis';
+const description = 'Услуги юриста в Алматы для бизнеса и иностранцев с ценами: регистрация ТОО под ключ, МФЦА, ВНЖ, открытие компании в США, налоги США и КИК, договоры, споры.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -23,9 +23,9 @@ export default function ServicesHub() {
         <nav aria-label="breadcrumb" className="text-xs text-white/40 mb-6">
           <a href="/" className="hover:text-white">Главная</a><span className="mx-2">/</span><span className="text-white/60">Услуги</span>
         </nav>
-        <h1 className="font-heading text-3xl sm:text-4xl md:text-[44px] leading-tight text-white mb-6">Юридические услуги для бизнеса</h1>
+        <h1 className="font-heading text-3xl sm:text-4xl md:text-[44px] leading-tight text-white mb-6">Услуги юриста в Алматы для бизнеса и иностранцев</h1>
         <p className="text-base sm:text-lg leading-relaxed text-white/70 max-w-3xl">
-          Verumpraxis — юридическая фирма в Алматы. Сопровождаем казахстанский бизнес, помогаем иностранным компаниям и инвесторам зайти в Казахстан, а казахстанским предпринимателям — выйти на рынок США и выстроить международную структуру. Налоги Казахстана и США ведём в одной команде.
+          Все услуги Verumpraxis с ориентиром по цене. Юрист для бизнеса и юрист по международным делам, регистрация ТОО под ключ и помощь иностранцам, открытие компании в США и налоговый консультант по США, уведомления о КИК. Работаем в Алматы, с Астаной и удалённо.
         </p>
         {SERVICE_GROUPS.map((g) => {
           const items = g.slugs.map((s) => all.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => !!p);
