@@ -49,7 +49,7 @@ export default function PublicationsPage() {
         <div className="grid sm:grid-cols-2 gap-5">
           {items.map((i) => (
             <a key={i.href} href={i.href} className="block p-6 hover:bg-white/[0.05] transition-colors" style={card}>
-              <span className="block text-xs tracking-[0.12em] uppercase mb-3" style={{ color: 'var(--vp-accent)' }}>{i.category}</span>
+              <span className="block text-xs mb-3" style={{ color: 'var(--vp-accent)' }}>{i.category}</span>
               <h2 className="font-heading text-xl text-white mb-3">{i.title}</h2>
               <p className="text-sm leading-relaxed text-white/55">{i.card}</p>
             </a>

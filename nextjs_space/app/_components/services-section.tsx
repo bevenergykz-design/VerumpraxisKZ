@@ -28,13 +28,12 @@ function ServiceLinks({ groups }: { groups: ServiceGroup[] }) {
         </p>
         {groups.map((g) => (
           <div key={g.h} className="mb-12">
-            <h3 className="text-xs font-semibold tracking-[0.15em] uppercase mb-5" style={{ color: 'var(--vp-accent)', fontFamily: "'Open Sans', sans-serif" }}>{g.h}</h3>
+            <h3 className="text-xs font-semibold mb-5" style={{ color: 'var(--vp-accent)', fontFamily: "'Open Sans', sans-serif" }}>{g.h}</h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {g.items.map((it) => (
                 <a key={it.href} href={it.href} className="group block p-6 hover:bg-white/[0.05] transition-colors" style={card}>
                   <span className="flex items-start justify-between gap-3 mb-2">
                     <span className="font-heading text-lg text-white">{it.name}</span>
-                    <ArrowRight size={18} strokeWidth={1.5} className="mt-1 flex-shrink-0 transition-transform group-hover:translate-x-1" style={{ color: 'var(--vp-accent)' }} />
                   </span>
                   <span className="block text-sm leading-relaxed text-white/55" style={{ fontFamily: "'Open Sans', sans-serif" }}>{it.card}</span>
                 </a>
@@ -44,7 +43,7 @@ function ServiceLinks({ groups }: { groups: ServiceGroup[] }) {
         ))}
         <div className="text-center">
           <a href="/services/" className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--vp-accent)', fontFamily: "'Open Sans', sans-serif" }}>
-            {t('services.allLink') ?? ''} <ArrowRight size={16} strokeWidth={1.5} />
+            {t('services.allLink') ?? ''}
           </a>
         </div>
       </div>
@@ -122,14 +121,13 @@ function ServiceAccordion() {
                       </li>
                     ))}
                   </ul>
-                  <button
-                    onClick={() => document?.querySelector?.('#contact')?.scrollIntoView?.({ behavior: 'smooth' })}
-                    className="inline-flex items-center gap-2 text-sm font-semibold transition-all duration-300 hover:gap-3"
+                  <a
+                    href="#contact"
+                    className="text-sm font-semibold underline underline-offset-4"
                     style={{ color: 'var(--vp-accent)', fontFamily: "'Open Sans', sans-serif" }}
                   >
                     {t('services.discussProject') ?? ''}
-                    <ArrowRight size={16} strokeWidth={1.5} />
-                  </button>
+                  </a>
                 </div>
               </div>
             );

@@ -35,7 +35,7 @@ function TeamCard({ member, index, readMoreLabel, readLessLabel }: {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="overflow-hidden hover:translate-y-[-4px] transition-all duration-400"
+      className="overflow-hidden transition-all duration-400"
       style={{
         backgroundColor: 'rgba(255,255,255,0.03)',
         border: '1px solid rgba(255,255,255,0.08)',
@@ -60,7 +60,7 @@ function TeamCard({ member, index, readMoreLabel, readLessLabel }: {
           style={{ backgroundColor: 'rgba(255,255,255,0.02)' }}
         >
           <Camera size={36} strokeWidth={1} className="text-white/15" />
-          <span className="text-xs tracking-[0.1em] uppercase text-white/25" style={{ fontFamily: "'Open Sans', sans-serif" }}>
+          <span className="text-xs text-white/25" style={{ fontFamily: "'Open Sans', sans-serif" }}>
             {t('team.comingSoon') ?? 'Coming Soon'}
           </span>
         </div>
@@ -97,7 +97,7 @@ function TeamCard({ member, index, readMoreLabel, readLessLabel }: {
           {isTruncated && (
             <button
               onClick={() => setExpanded(!expanded)}
-              className="mt-2.5 text-xs font-semibold tracking-wide uppercase transition-colors duration-200 hover:brightness-125"
+              className="mt-2.5 text-xs font-semibold transition-colors duration-200 hover:brightness-125"
               style={{ color: 'var(--vp-accent)', fontFamily: "'Open Sans', sans-serif" }}
             >
               {expanded ? readLessLabel : readMoreLabel}

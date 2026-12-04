@@ -59,7 +59,7 @@ export default function FooterSection() {
 
           {/* Col 2: Services */}
           <div>
-            <h4 className="text-white font-semibold mb-5 text-xs tracking-[0.1em] uppercase" style={{ fontFamily: "'Open Sans', sans-serif" }}>{t('footer.servicesTitle') ?? ''}</h4>
+            <h4 className="text-white font-semibold mb-5 text-xs" style={{ fontFamily: "'Open Sans', sans-serif" }}>{t('footer.servicesTitle') ?? ''}</h4>
             <ul className="space-y-2.5">
               {serviceLinks?.map?.((link: any, i: number) => (
                 <li key={i}>
@@ -73,7 +73,7 @@ export default function FooterSection() {
 
           {/* Col 3: Info */}
           <div>
-            <h4 className="text-white font-semibold mb-5 text-xs tracking-[0.1em] uppercase" style={{ fontFamily: "'Open Sans', sans-serif" }}>{t('footer.infoTitle') ?? ''}</h4>
+            <h4 className="text-white font-semibold mb-5 text-xs" style={{ fontFamily: "'Open Sans', sans-serif" }}>{t('footer.infoTitle') ?? ''}</h4>
             <ul className="space-y-2.5">
               {infoLinks?.map?.((link, i: number) => (
                 <li key={i}>
@@ -87,7 +87,7 @@ export default function FooterSection() {
 
           {/* Col 4: Contacts */}
           <div>
-            <h4 className="text-white font-semibold mb-5 text-xs tracking-[0.1em] uppercase" style={{ fontFamily: "'Open Sans', sans-serif" }}>{t('footer.contactTitle') ?? ''}</h4>
+            <h4 className="text-white font-semibold mb-5 text-xs" style={{ fontFamily: "'Open Sans', sans-serif" }}>{t('footer.contactTitle') ?? ''}</h4>
             <div className="space-y-3">
               <a href="mailto:info@verumpraxis.kz" className="flex items-center gap-2 text-sm text-white/45 hover:text-white transition-colors duration-300">
                 <Mail size={14} strokeWidth={1.5} style={{ color: 'var(--vp-accent)' }} />

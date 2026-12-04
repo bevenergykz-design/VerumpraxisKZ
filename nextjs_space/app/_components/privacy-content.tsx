@@ -28,7 +28,7 @@ export default function PrivacyContent() {
         >
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs tracking-[0.1em] uppercase text-white/50 hover:text-white transition-colors duration-300 mb-8"
+            className="inline-flex items-center gap-2 text-xs text-white/50 hover:text-white transition-colors duration-300 mb-8"
             style={{ fontFamily: "'Open Sans', sans-serif" }}
           >
             <ArrowLeft size={14} strokeWidth={1.5} />
@@ -37,7 +37,7 @@ export default function PrivacyContent() {
           <h1 className="font-heading text-3xl sm:text-4xl md:text-[42px] text-white mb-4 leading-tight">
             {titleMain}
           </h1>
-          <p className="text-sm tracking-[0.1em] uppercase" style={{ color: 'var(--vp-accent)', fontFamily: "'Open Sans', sans-serif" }}>
+          <p className="text-sm" style={{ color: 'var(--vp-accent)', fontFamily: "'Open Sans', sans-serif" }}>
             {subtitle}
           </p>
           {!isRu && (

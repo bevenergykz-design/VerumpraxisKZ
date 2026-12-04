@@ -270,7 +270,7 @@ export function ArticleView({ article }: { article: Article }) {
   return (
     <article className={`${S.wrap} pt-12 pb-24`}>
       <Breadcrumbs lang={lang} items={[{ name: t.publications, href: articlesHubPath(lang) }, { name: article.h1, href: articlePath(lang, article.slug) }]} />
-      <p className="text-xs tracking-[0.15em] uppercase mb-4" style={{ ...S.accent, fontFamily: "'Open Sans', sans-serif" }}>{article.category}</p>
+      <p className="text-xs mb-4" style={{ ...S.accent, fontFamily: "'Open Sans', sans-serif" }}>{article.category}</p>
       <h1 className="font-heading text-3xl sm:text-4xl md:text-[44px] leading-tight text-white mb-6">{article.h1}</h1>
       <p className="text-sm text-white/45 mb-10">
         {t.author}: {person ? <a href={`/team/#${person.id}`} className="underline underline-offset-4">{person.name[lang]}</a> : t.team}

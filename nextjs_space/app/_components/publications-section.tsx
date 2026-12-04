@@ -72,7 +72,7 @@ export default function PublicationsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className={`p-6 sm:p-7 hover:translate-y-[-4px] transition-all duration-400 h-full flex flex-col ${item?.slug ? 'group cursor-pointer' : ''}`}
+                className={`p-6 sm:p-7 transition-all duration-400 h-full flex flex-col ${item?.slug ? 'group cursor-pointer' : ''}`}
                 style={{
                   backgroundColor: 'rgba(255,255,255,0.03)',
                   border: '1px solid rgba(255,255,255,0.08)',
