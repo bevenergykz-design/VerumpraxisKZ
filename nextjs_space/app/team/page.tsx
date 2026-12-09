@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import ContentShell from '../_components/content-shell';
 import { SITE } from '@/lib/content';
 import { TEAM } from '@/lib/content/team';
+import { framingStyle } from '@/lib/photo-framing';
 
 const url = `${SITE}/team/`;
 const title = 'Команда Verumpraxis — юристы и налоговый консультант в Алматы';
@@ -44,7 +45,9 @@ export default function TeamPage() {
             <section key={p.id} id={p.id} className="p-6 sm:p-8 flex flex-col sm:flex-row gap-6" style={card}>
               {p.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={p.photo} alt={p.name.ru} className="w-36 h-44 object-cover flex-shrink-0" style={{ borderRadius: 4, objectPosition: 'center 10%' }} />
+                <div className="w-36 h-44 flex-shrink-0 overflow-hidden" style={{ borderRadius: 4 }}>
+                  <img src={p.photo} alt={p.name.ru} className="w-full h-full object-cover" style={{ objectPosition: 'center 10%', ...framingStyle(p.photo) }} />
+                </div>
               ) : (
                 <div className="w-36 h-44 flex-shrink-0 flex items-center justify-center text-xs text-white/30" style={{ backgroundColor: 'rgba(255,255,255,0.04)', borderRadius: 4 }}>Фото скоро</div>
               )}

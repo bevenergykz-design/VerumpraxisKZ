@@ -61,7 +61,7 @@ export const TEAM: Person[] = [
   {
     id: 'batyr-adaybaev',
     name: { ru: 'Батыр Адайбаев', en: 'Batyr Adaybaev' },
-    role: { ru: 'Юрист', en: 'Lawyer' },
+    role: { ru: 'Юрист, арбитр', en: 'Lawyer, Arbitrator' },
     spec: { ru: 'Корпоративное, инвестиционное, налоговое и энергетическое право, арбитраж', en: 'Corporate, investment, tax and energy law, arbitration' },
     photo: '/images/batyr-adaybaev.jpg',
     bio: {

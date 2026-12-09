@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Camera } from 'lucide-react';
 import Image from 'next/image';
+import { framingStyle } from '@/lib/photo-framing';
 
 function truncateBio(bio: string, maxChars = 120): { short: string; isTruncated: boolean } {
   if (!bio || bio.length <= maxChars) return { short: bio, isTruncated: false };
@@ -44,13 +45,13 @@ function TeamCard({ member, index, readMoreLabel, readLessLabel }: {
     >
       {/* Photo */}
       {member?.photo ? (
-        <div className="relative h-72 sm:h-80" style={{ backgroundColor: 'rgba(255,255,255,0.02)' }}>
+        <div className="relative h-72 sm:h-80 overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.02)' }}>
           <Image
             src={member.photo}
             alt={member?.name ?? 'Team member'}
             fill
             className="object-cover"
-            style={{ objectPosition: 'center 10%' }}
+            style={{ objectPosition: 'center 10%', ...framingStyle(member.photo) }}
             sizes="(max-width: 768px) 100vw, 33vw"
           />
         </div>
