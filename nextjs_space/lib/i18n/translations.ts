@@ -24,8 +24,8 @@ export const translations: Record<Locale, Record<string, any>> = {
       cta2: 'Услуги и цены',
       facts: [
         'Споры ведёт бывший судья по гражданским делам',
-        'Международные дела — арбитр, член CIArb',
-        'Налоги — консультант, 10 лет в налоговых органах',
+        'Компании с иностранным участием — с 2017 года, инвесторы из 50+ стран',
+        'Госорганы, валютный контроль и банки — 13 лет практики',
       ],
       stats: [
         { value: '60+', label: 'Лет совокупного опыта' },
@@ -47,7 +47,7 @@ export const translations: Record<Locale, Record<string, any>> = {
         { title: 'Казахстан и США в одних руках', text: 'Следим, чтобы обе стороны структуры сходились: КИК и валютный контроль в Казахстане, отчётность и письма IRS в США, договор об избежании двойного налогообложения.' },
         { title: 'Отвечаем по делу', text: 'Говорим, что делать, к какому сроку, сколько это стоит и чем рискуете. Пересказывать закон не будем.' },
         { title: 'Доводим до конца', text: 'От выбора формы и регистрации компании до банковского счёта, налоговой отчётности и, если нужно, суда.' },
-        { title: 'Опыт суда, арбитража и налоговых органов', text: 'В команде бывший судья по гражданским делам, член Королевского института арбитров и сертифицированный аудитор, который больше 10 лет работал в налоговых органах.' },
+        { title: 'Опыт суда, госорганов и международных сделок', text: 'В команде бывший судья по гражданским делам, юрист, который с 2017 года создаёт компании с иностранным участием, и партнёр с 13-летним опытом работы с госорганами, валютным контролем и банками.' },
         { title: 'Цена понятна заранее', text: 'На страницах услуг указан ориентир стоимости. Точную цену называем после короткого разговора, госпошлины — отдельно.' },
         { title: 'Можно удалённо', text: 'Большинство задач решаем онлайн, на русском, казахском, английском и китайском. Если нужен визит, планируем его заранее.' },
       ],
@@ -266,10 +266,10 @@ export const translations: Record<Locale, Record<string, any>> = {
       members: [
         {
           name: 'Таир Буйракулов',
-          role: 'Юрист, корпоративная практика',
-          spec: 'Компании с иностранным участием, МФЦА, структуры владения, миграция учредителей и директоров',
+          role: 'Управляющий партнёр',
+          spec: 'Компании с иностранным участием, МФЦА, структуры владения, налоговое структурирование',
           photo: '/images/tair-buirakulov.jpg',
-          bio: 'Практикует с 2011 года. С 2017 года основная работа — создание компаний в Казахстане с иностранным участием и выстраивание отношений между партнёрами. Строит структуры владения из холдинга в МФЦА и операционной компании в Казахстане. Сопровождал выполнение миграционных требований для учредителей, директоров и бенефициаров и открытие банковских счетов для компаний из более чем 50 стран. Ведёт корпоративные споры и инвестиционные сделки. Член Палаты юридических консультантов.',
+          bio: 'Практикует с 2011 года, MBA. С 2017 года основная работа — создание компаний в Казахстане с иностранным участием и выстраивание отношений между партнёрами. Строит структуры владения из холдинга в МФЦА и операционного ТОО, ведёт налоговое структурирование и инвестиционные сделки. Помогал запускать проекты инвесторам из более чем 50 стран. Зарегистрированный юридический консультант МФЦА, член KazBar.',
         },
         {
           name: 'Жанна Акпаева',
@@ -279,18 +279,11 @@ export const translations: Record<Locale, Record<string, any>> = {
           bio: 'Адвокат и медиатор, в недавнем прошлом — судья по гражданским делам в Алматы. До назначения судьёй больше 16 лет вела адвокатскую практику. Возглавляла юридическую службу АО «Тройка Диалог Казахстан», работала в юридическом департаменте группы компаний Astana Group. Ведёт договорные, банковские и корпоративные споры; отдельно — дела с цифровыми сделками и электронными доказательствами.',
         },
         {
-          name: 'Батыр Адайбаев',
-          role: 'Юрист, арбитр',
-          spec: 'Корпоративное, инвестиционное, налоговое и энергетическое право, арбитраж',
-          photo: '/images/batyr-adaybaev.jpg',
-          bio: 'Больше 25 лет практики. Начинал в 1997 году в международных юридических фирмах — Squire Sanders & Dempsey, Macleod Dixon, Norton Rose: недропользование, инвестиции, корпоративные сделки и налоги. Руководил правовыми направлениями в АО «КазТрансГаз Аймақ» и АО «Алматыметроқұрылыс», участвовал в Стокгольмском арбитраже на стороне Правительства РК. Кандидат юридических наук, член Королевского института арбитров (CIArb), арбитр Казахстанского международного арбитража и Арбитражного центра НПП «Атамекен».',
-        },
-        {
-          name: 'Гульжамал Аскарова',
-          role: 'Сертифицированный аудитор, налоговый консультант',
-          spec: 'Аудит, налогообложение, бухгалтерский учёт',
-          photo: '/images/gulzhamal-askarova.jpg',
-          bio: 'Сертифицированный аудитор Республики Казахстан. Больше 10 лет работала в налоговых органах и больше 20 лет — в крупных нефтяных и горнорудных компаниях, поэтому налоговую проверку видит с обеих сторон. Ведёт налоги Казахстана, КИК и валютный контроль. Член Палаты налоговых консультантов и Союза аудиторов Казахстана.',
+          name: 'Искандер Багаев',
+          role: 'Партнёр',
+          spec: 'Госорганы, валютный контроль, банковское сопровождение',
+          photo: '/images/iskander-bagaev.jpg',
+          bio: 'Больше 13 лет практики. Ведёт всё, где бизнесу нужно пройти через государство и банк: БИН нерезидента для иностранной компании, учётная регистрация валютных договоров в Национальном банке, работа с КГД, ГАСК и органами юстиции. Проверяет апостилированные документы иностранных учредителей, открывает счета в банках и сопровождает их дальше.',
         },
       ],
     },
@@ -385,8 +378,8 @@ export const translations: Record<Locale, Record<string, any>> = {
       cta2: 'Services',
       facts: [
         'Litigation is led by a former civil court judge',
-        'Cross-border matters: an arbitrator, CIArb member',
-        'Tax: a consultant with 10+ years in the tax authority',
+        'Companies with foreign shareholders since 2017, investors from 50+ countries',
+        'Government bodies, currency control and banks: 13 years in practice',
       ],
       stats: [
         { value: '60+', label: 'Years of Combined Experience' },
@@ -408,7 +401,7 @@ export const translations: Record<Locale, Record<string, any>> = {
         { title: 'Kazakhstan and the US in one place', text: 'We keep both sides of a structure consistent: CFC rules and currency control in Kazakhstan, US filings and IRS letters, and the tax treaty between the two.' },
         { title: 'Straight answers', text: 'We tell you what to do, by when, what it costs and what the risk is, rather than retelling the law.' },
         { title: 'We see it through', text: 'From choosing the legal form and registering the company to the bank account, tax filings and, if needed, court.' },
-        { title: 'Court, arbitration and tax authority experience', text: 'The team includes a former civil court judge, a member of the Chartered Institute of Arbitrators and a certified auditor who spent more than 10 years in the tax authority.' },
+        { title: 'Court, government and cross-border experience', text: 'The team includes a former civil court judge, a lawyer who has been setting up companies with foreign shareholders since 2017, and a partner with 13 years of work with government bodies, currency control and banks.' },
         { title: 'Prices up front', text: 'Service pages show indicative fees. We confirm the exact price after a short call, with government fees shown separately.' },
         { title: 'Remote is fine', text: 'Most matters are handled online, in Russian, Kazakh, English and Chinese. Where a visit is needed, we plan it in advance.' },
       ],
@@ -625,17 +618,10 @@ export const translations: Record<Locale, Record<string, any>> = {
       members: [
         {
           name: 'Tair Buirakulov',
-          role: 'Lawyer, Corporate Practice',
-          spec: 'Companies with foreign shareholders, AIFC, ownership structures, immigration for founders and directors',
+          role: 'Managing Partner',
+          spec: 'Companies with foreign shareholders, AIFC, ownership structures, tax structuring',
           photo: '/images/tair-buirakulov.jpg',
-          bio: 'In practice since 2011. Since 2017 his core work has been setting up companies in Kazakhstan with foreign shareholders and structuring the relationship between partners. He builds ownership structures combining an AIFC holding company with an operating company in Kazakhstan, has handled immigration requirements for founders, directors and beneficial owners, and has opened bank accounts for companies from more than 50 countries. He also handles corporate disputes and investment transactions. Member of the Chamber of Legal Consultants.',
-        },
-        {
-          name: 'Gulzhamal Askarova',
-          role: 'Certified Auditor, Tax Consultant',
-          spec: 'Audit, Taxation, Accounting',
-          photo: '/images/gulzhamal-askarova.jpg',
-          bio: 'Certified auditor of the Republic of Kazakhstan, professional accountant, and recognised expert in accounting, audit, and taxation. She brings over 10 years of experience within Kazakhstani tax authorities and more than 20 years of practice with leading oil and gas and mining companies. She is a member of the Chamber of Tax Consultants and the Union of Auditors of Kazakhstan.',
+          bio: 'In practice since 2011, MBA. Since 2017 his core work has been setting up companies in Kazakhstan with foreign shareholders and structuring the relationship between partners. He builds ownership structures combining an AIFC holding company with a Kazakhstan LLP and handles tax structuring and investment transactions. He has helped investors from more than 50 countries launch projects in Kazakhstan. AIFC Registered Legal Adviser, member of KazBar.',
         },
         {
           name: 'Zhanna Akpayeva',
@@ -645,21 +631,12 @@ export const translations: Record<Locale, Record<string, any>> = {
           bio: 'Attorney and mediator who, until recently, served as a civil court judge. Her practice spans civil, corporate, financial and criminal law — contractual and banking disputes, shareholder conflicts, fraud and corruption cases, protection of business reputation, and the civil-law implications of criminal proceedings. Before her judicial appointment, she practised as an attorney for over 16 years, frequently retained for matters demanding courtroom experience, strategic evidence assessment and strict confidentiality. She headed the legal function at Troika Dialog Kazakhstan JSC and held a senior role in the legal department of the Astana Group. She contributed to working groups of the Association of Financiers of Kazakhstan and the financial regulator (ARDFM). As a judge in Almaty, she heard civil cases across a broad range of categories. A particular area of her expertise is digital transactions and evidence in the digital environment — electronic identification, the reliability of electronic evidence, and evidentiary standards in disputes arising from remote financial transactions. She is the author of academic and professional publications on civil procedure, digital law and judicial fact-finding.',
         },
         {
-          name: 'Batyr Adaybaev',
-          role: 'Lawyer',
-          spec: 'Corporate, Investment, Tax and Energy Law, Arbitration',
-          photo: '/images/batyr-adaybaev.jpg',
-          bio: 'Lawyer with over 25 years of experience in corporate, investment, tax, and energy law, as well as litigation and arbitration. He commenced his professional career in 1997 at leading international law firms, including Squire Sanders & Dempsey, Macleod Dixon, and Norton Rose, where he advised on subsoil use legislation, investment frameworks, corporate transactions, and taxation. He has participated in the drafting of contracts for major oil and gas and mining projects and contributed to the development of subsoil use legislation. He has held senior positions at prominent national companies, including KazTransGas Aimak JSC and Almatymetroqurylis JSC, overseeing legal affairs, government relations, and strategic projects. He possesses significant experience in international arbitration, including proceedings before the Stockholm Chamber of Commerce on behalf of the Government of the Republic of Kazakhstan, as well as investment project support and due diligence in the energy sector. Candidate of Legal Sciences. Fluent in Kazakh, Russian, English, and Turkish. Member of the Chartered Institute of Arbitrators (CIArb, UK), arbitrator of the Kazakhstan International Arbitration and the NCE Atameken Arbitration Centre, and a certified expert in anti-corruption compliance.',
+          name: 'Iskander Bagayev',
+          role: 'Partner',
+          spec: 'Government relations, currency control, banking',
+          photo: '/images/iskander-bagaev.jpg',
+          bio: 'More than 13 years in practice. He handles everything where a business has to get through the state and the bank: a non-resident BIN for a foreign company, registration of currency contracts with the National Bank, dealings with the tax authority (KGD), the construction inspectorate (GASK) and the justice authorities. He checks apostilled documents of foreign founders, opens bank accounts and supports them afterwards.',
         },
-        /*
-        {
-          name: 'Elizaveta Bronnikova',
-          role: 'Lawyer',
-          spec: 'Corporate Law, M&A, Intellectual Property, AIFC',
-          photo: '/images/elizaveta-bronnikova.jpg',
-          bio: 'Lawyer with over five years of experience in corporate law, contract law, and intellectual property. She provides legal support for international corporate structures and M&A transactions, and advises Kazakhstani companies on AIFC-related matters and international market entry. She specialises in the protection and management of intellectual property rights.',
-        },
-        */
       ],
     },
     faq: {

@@ -5,8 +5,8 @@ import { TEAM } from '@/lib/content/team';
 import { framingStyle } from '@/lib/photo-framing';
 
 const url = `${SITE}/team/`;
-const title = 'Команда Verumpraxis — юристы и налоговый консультант в Алматы';
-const description = 'Юристы Verumpraxis: компании с иностранным участием и МФЦА, судебные споры и арбитраж, налоги Казахстана. Опыт, специализация, членство в профессиональных палатах.';
+const title = 'Команда Verumpraxis — юристы для бизнеса в Алматы';
+const description = 'Юристы Verumpraxis: компании с иностранным участием и МФЦА, судебные споры, госорганы, валютный контроль и банки. Опыт, специализация, членство в палатах.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -39,7 +39,7 @@ export default function TeamPage() {
           <a href="/" className="hover:text-white">Главная</a><span className="mx-2">/</span><span className="text-white/60">Команда</span>
         </nav>
         <h1 className="font-heading text-3xl sm:text-4xl md:text-[44px] leading-tight text-white mb-6">Команда Verumpraxis</h1>
-        <p className="text-base sm:text-lg leading-relaxed text-white/70 mb-12">Юристы, адвокат и налоговый консультант, которые ведут проекты клиентов лично.</p>
+        <p className="text-base sm:text-lg leading-relaxed text-white/70 mb-12">Юристы и адвокат, которые ведут проекты клиентов лично.</p>
         <div className="space-y-8">
           {TEAM.map((p) => (
             <section key={p.id} id={p.id} className="p-6 sm:p-8 flex flex-col sm:flex-row gap-6" style={card}>

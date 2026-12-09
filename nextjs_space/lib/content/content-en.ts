@@ -61,7 +61,7 @@ export const servicesEn: ServicePage[] = [
         h: 'Who works on your matter',
         p: [
           'Company formation and migration work is led by Tair Buirakulov, a lawyer in practice since 2011. Since 2017 he has focused on companies with foreign shareholders, relations between partners, AIFC structures combined with Kazakh entities, and the migration and banking requirements for founders, directors and beneficial owners from more than 50 countries.',
-          'Tax questions go to Gulzhamal Askarova, a certified auditor and tax consultant with more than ten years in the Kazakh tax authorities. Batyr Adaybaev, with over 25 years in corporate, investment, tax and energy law and a member of the Chartered Institute of Arbitrators, works on investment deals and arbitration. Disputes before Kazakh courts are handled by Zhanna Akpayeva, an advocate and mediator who previously sat as a civil judge. We work in English, Russian, Kazakh and Chinese.',
+          'Kazakh tax structuring, dividends, CFC questions and investment deals are also handled by Tair. Iskander Bagayev, a partner with more than 13 years of experience, takes care of currency control, registration of foreign-currency contracts with the National Bank, dealings with the State Revenue Committee (KGD), and opening and maintaining bank accounts. Disputes before Kazakh courts and in arbitration are handled by Zhanna Akpayeva, an advocate and mediator who previously sat as a civil judge. We work in English, Russian, Kazakh and Chinese.',
         ],
       },
       {
